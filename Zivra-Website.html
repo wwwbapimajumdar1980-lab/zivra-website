@@ -1,0 +1,7293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Zivra - Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --blue:#2874f0;
+    --blue-dark:#1d5fd1;
+    --yellow:#ffdf00;
+    --green:#26a541;
+    --red:#d32f2f;
+    --orange:#ff9f00;
+    --bg:#f1f3f6;
+    --text:#212121;
+    --muted:#757575;
+    --white:#fff;
+    --border:#e0e0e0;
+    --shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input,
+textarea,
+select{
+    font-family:inherit;
+}
+
+button{
+    border:0;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ================= AUTH ================= */
+
+#auth-screen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:linear-gradient(135deg,#2874f0,#174ea6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.auth-box{
+    width:100%;
+    max-width:420px;
+    background:#fff;
+    border-radius:18px;
+    padding:28px 22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.auth-logo{
+    width:70px;
+    height:70px;
+    border-radius:18px;
+    background:var(--blue);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    font-weight:800;
+    margin:0 auto 15px;
+    box-shadow:0 8px 25px rgba(40,116,240,.35);
+}
+
+.auth-title{
+    text-align:center;
+    font-size:26px;
+    font-weight:800;
+}
+
+.auth-subtitle{
+    text-align:center;
+    color:#777;
+    margin:7px 0 22px;
+    font-size:13px;
+}
+
+.auth-input{
+    width:100%;
+    height:50px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:0 14px;
+    margin-bottom:12px;
+    outline:none;
+    font-size:15px;
+}
+
+.auth-input:focus{
+    border-color:var(--blue);
+}
+
+.login-btn{
+    width:100%;
+    height:50px;
+    border-radius:8px;
+    background:var(--blue);
+    color:white;
+    font-weight:700;
+    font-size:15px;
+}
+
+/* ================= HEADER ================= */
+
+.top-header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--blue);
+    color:white;
+    box-shadow:0 2px 7px rgba(0,0,0,.18);
+}
+
+.header-row{
+    max-width:1250px;
+    margin:auto;
+    min-height:62px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 14px;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    font-style:italic;
+    cursor:pointer;
+    min-width:78px;
+}
+
+.logo small{
+    display:block;
+    font-size:9px;
+    font-style:normal;
+    font-weight:500;
+    color:#ffe500;
+    text-align:center;
+}
+
+.search-wrap{
+    flex:1;
+    position:relative;
+}
+
+.search-wrap input{
+    width:100%;
+    height:42px;
+    border:0;
+    border-radius:3px;
+    padding:0 42px 0 15px;
+    outline:none;
+    font-size:14px;
+}
+
+.search-icon{
+    position:absolute;
+    right:13px;
+    top:12px;
+    color:var(--blue);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.header-icon{
+    position:relative;
+    font-size:19px;
+    cursor:pointer;
+}
+
+.notification-badge{
+    position:absolute;
+    top:-9px;
+    right:-10px;
+    background:#ff3b30;
+    color:white;
+    min-width:18px;
+    height:18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    font-weight:800;
+    padding:2px;
+}
+
+.category-bar{
+    background:white;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    white-space:nowrap;
+}
+
+.category-inner{
+    max-width:1250px;
+    margin:auto;
+    display:flex;
+    gap:7px;
+    padding:8px 12px;
+}
+
+.category-btn{
+    padding:8px 15px;
+    border:1px solid #ddd;
+    border-radius:20px;
+    background:white;
+    font-size:12px;
+    font-weight:600;
+}
+
+.category-btn.active{
+    color:white;
+    background:var(--blue);
+    border-color:var(--blue);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    max-width:1250px;
+    margin:auto;
+    padding:12px;
+    padding-bottom:90px;
+}
+
+.page{
+    display:block;
+}
+
+.page.hidden{
+    display:none;
+}
+
+/* ================= HOME ================= */
+
+.hero{
+    background:linear-gradient(120deg,#fff,#eef5ff);
+    border-radius:8px;
+    padding:18px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:130px;
+    overflow:hidden;
+}
+
+.hero-title{
+    font-size:25px;
+    font-weight:800;
+}
+
+.hero-text{
+    color:#666;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.hero-btn{
+    margin-top:12px;
+    background:var(--blue);
+    color:white;
+    padding:9px 17px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.hero-icon{
+    font-size:65px;
+    color:#2874f0;
+    opacity:.15;
+}
+
+.section-head{
+    background:white;
+    padding:14px;
+    margin-top:12px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.section-title{
+    font-size:17px;
+    font-weight:700;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+}
+
+.product-card{
+    background:white;
+    min-width:0;
+    padding:10px;
+    cursor:pointer;
+    position:relative;
+    transition:.2s;
+}
+
+.product-card:hover{
+    box-shadow:var(--shadow);
+}
+
+.product-image-wrap{
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.wishlist-btn{
+    position:absolute;
+    right:5px;
+    top:5px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    color:#888;
+}
+
+.wishlist-btn.active{
+    color:#e53935;
+}
+
+.product-name{
+    margin-top:8px;
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.rating{
+    display:inline-flex;
+    align-items:center;
+    gap:3px;
+    margin-top:6px;
+    background:#388e3c;
+    color:white;
+    border-radius:3px;
+    padding:3px 6px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.price-row{
+    margin-top:7px;
+    display:flex;
+    gap:7px;
+    align-items:center;
+}
+
+.price{
+    font-size:17px;
+    font-weight:800;
+}
+
+.mrp{
+    font-size:11px;
+    color:#999;
+    text-decoration:line-through;
+}
+
+.discount{
+    font-size:11px;
+    color:#388e3c;
+    font-weight:700;
+}
+
+.stock-warning{
+    margin-top:5px;
+    color:#d32f2f;
+    font-size:10px;
+    font-weight:700;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    background:white;
+    padding:45px 20px;
+    text-align:center;
+    color:#777;
+    border-radius:7px;
+}
+
+.empty i{
+    font-size:45px;
+    margin-bottom:12px;
+    color:#aaa;
+}
+
+.loading{
+    background:white;
+    padding:45px;
+    text-align:center;
+    color:#777;
+}
+
+/* ================= BOTTOM NAV ================= */
+
+.bottom-nav{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:1500;
+    height:65px;
+    background:white;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.bottom-item{
+    color:#555;
+    text-align:center;
+    font-size:10px;
+    min-width:58px;
+    cursor:pointer;
+}
+
+.bottom-item i{
+    display:block;
+    font-size:19px;
+    margin-bottom:3px;
+}
+
+.bottom-item.active{
+    color:var(--blue);
+    font-weight:700;
+}
+
+/* ================= PRODUCT DETAIL ================= */
+
+.detail-page{
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    background:white;
+    overflow-y:auto;
+}
+
+.detail-header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    height:55px;
+    background:white;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 15px;
+}
+
+.detail-header button{
+    background:white;
+    font-size:20px;
+}
+
+.detail-content{
+    padding-bottom:140px;
+}
+
+.image-slider{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    background:white;
+}
+
+.image-slider::-webkit-scrollbar{
+    display:none;
+}
+
+.slider-image{
+    flex:0 0 100%;
+    width:100%;
+    height:330px;
+    object-fit:contain;
+    scroll-snap-align:start;
+}
+
+.detail-info{
+    padding:15px;
+}
+
+.detail-title{
+    font-size:21px;
+    font-weight:700;
+}
+
+.detail-desc{
+    color:#666;
+    font-size:13px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.detail-price{
+    font-size:26px;
+    font-weight:800;
+    margin-top:12px;
+}
+
+.detail-mrp{
+    font-size:13px;
+    color:#999;
+    text-decoration:line-through;
+    margin-left:8px;
+}
+
+.delivery-box{
+    margin-top:15px;
+    padding:14px;
+    background:#f5faff;
+    border:1px solid #d7e9ff;
+    border-radius:8px;
+}
+
+.size-title{
+    margin-top:20px;
+    font-weight:700;
+}
+
+.size-list{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.size{
+    min-width:45px;
+    height:38px;
+    padding:0 12px;
+    border:1px solid #bbb;
+    background:white;
+    border-radius:4px;
+}
+
+.size.selected{
+    border:2px solid var(--blue);
+    color:var(--blue);
+    font-weight:700;
+}
+
+.size.disabled{
+    opacity:.35;
+    text-decoration:line-through;
+}
+
+.detail-bottom{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:20;
+    background:white;
+    border-top:1px solid #ddd;
+    padding:9px;
+}
+
+.address-preview{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    padding:8px 5px;
+    font-size:11px;
+    border-bottom:1px solid #eee;
+    margin-bottom:8px;
+}
+
+.detail-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.btn{
+    min-height:45px;
+    border-radius:4px;
+    font-weight:700;
+}
+
+.btn-orange{
+    background:#ff9f00;
+    color:white;
+}
+
+.btn-blue{
+    background:var(--blue);
+    color:white;
+}
+
+.btn-green{
+    background:#26a541;
+    color:white;
+}
+
+.btn-red{
+    background:#d32f2f;
+    color:white;
+}
+
+.btn-light{
+    background:#eee;
+    color:#333;
+}
+
+/* ================= PROFILE ================= */
+
+.profile-card{
+    background:white;
+    border-radius:7px;
+    overflow:hidden;
+}
+
+.profile-top{
+    padding:22px;
+    background:linear-gradient(135deg,#2874f0,#1255c4);
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:white;
+    color:var(--blue);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:800;
+}
+
+.profile-name{
+    font-size:18px;
+    font-weight:700;
+}
+
+.profile-phone{
+    opacity:.85;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.profile-section{
+    padding:15px;
+    border-bottom:1px solid #eee;
+}
+
+.profile-input{
+    width:100%;
+    height:45px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    padding:0 12px;
+    margin-bottom:9px;
+}
+
+.profile-menu{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 4px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+}
+
+.profile-menu:last-child{
+    border-bottom:0;
+}
+
+.profile-menu-left{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.menu-icon{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#f0f5ff;
+    color:var(--blue);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ================= ORDERS ================= */
+
+.page-title{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.order-card{
+    background:white;
+    padding:12px;
+    border-radius:6px;
+    margin-bottom:9px;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+
+.order-main{
+    display:flex;
+    gap:12px;
+    cursor:pointer;
+}
+
+.order-img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+    border:1px solid #eee;
+    border-radius:4px;
+}
+
+.order-info{
+    flex:1;
+    min-width:0;
+}
+
+.order-name{
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.order-meta{
+    font-size:11px;
+    color:#777;
+    margin-top:5px;
+}
+
+.status-pill{
+    display:inline-block;
+    margin-top:7px;
+    padding:4px 8px;
+    border-radius:12px;
+    background:#e8f5e9;
+    color:#2e7d32;
+    font-size:10px;
+    font-weight:700;
+}
+
+.status-cancelled{
+    background:#ffebee;
+    color:#c62828;
+}
+
+.order-buttons{
+    display:flex;
+    gap:7px;
+    margin-top:11px;
+}
+
+.order-buttons button{
+    flex:1;
+    min-height:37px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:700;
+}
+
+/* ================= TRACKING ================= */
+
+.tracking-card{
+    background:white;
+    border-radius:8px;
+    padding:15px;
+}
+
+.track-product{
+    display:flex;
+    gap:12px;
+    padding-bottom:15px;
+    border-bottom:1px solid #eee;
+}
+
+.track-img{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    border:1px solid #eee;
+    border-radius:5px;
+}
+
+.track-product-info{
+    flex:1;
+}
+
+.track-product-name{
+    font-size:14px;
+    font-weight:700;
+}
+
+.track-id-box{
+    margin-top:15px;
+    background:#f7f7f7;
+    border:1px solid #eee;
+    padding:10px;
+    border-radius:5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+}
+
+.track-id{
+    font-size:11px;
+    font-weight:700;
+    word-break:break-all;
+}
+
+.copy-btn{
+    color:var(--blue);
+    background:white;
+    border:1px solid #ddd;
+    padding:6px 9px;
+    border-radius:4px;
+    font-size:10px;
+    font-weight:700;
+}
+
+/* FLIPKART STYLE VERTICAL TRACKING */
+
+.tracking{
+    position:relative;
+    margin-top:25px;
+    padding-left:43px;
+}
+
+.tracking-line{
+    position:absolute;
+    left:11px;
+    top:12px;
+    bottom:25px;
+    width:2px;
+    background:#ddd;
+}
+
+.tracking-progress{
+    position:absolute;
+    left:11px;
+    top:12px;
+    width:2px;
+    background:#26a541;
+    transition:height .5s ease;
+}
+
+.track-step{
+    position:relative;
+    min-height:78px;
+}
+
+.track-dot{
+    position:absolute;
+    left:-43px;
+    top:1px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:white;
+    border:2px solid #bbb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:11px;
+    z-index:3;
+}
+
+.track-step.active .track-dot{
+    background:#26a541;
+    border-color:#26a541;
+}
+
+.track-step.active .track-title{
+    color:#212121;
+    font-weight:700;
+}
+
+.track-title{
+    color:#777;
+    font-size:13px;
+    font-weight:500;
+}
+
+.track-date{
+    font-size:10px;
+    color:#999;
+    margin-top:4px;
+}
+
+.track-desc{
+    font-size:10px;
+    color:#999;
+    margin-top:3px;
+}
+
+.arriving{
+    margin-top:10px;
+    background:#e8f5e9;
+    border:1px solid #a5d6a7;
+    color:#2e7d32;
+    padding:12px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:700;
+    text-align:center;
+}
+
+.complete{
+    margin-top:15px;
+    padding:15px;
+    border-radius:7px;
+    background:#e8f5e9;
+    color:#2e7d32;
+    text-align:center;
+    font-weight:800;
+}
+
+/* ================= ADDRESS ================= */
+
+.address-card{
+    background:white;
+    padding:14px;
+    border-radius:6px;
+    margin-bottom:9px;
+    border:2px solid transparent;
+}
+
+.address-card.selected{
+    border-color:var(--blue);
+    background:#f7fbff;
+}
+
+.address-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.address-name{
+    font-weight:700;
+    font-size:13px;
+}
+
+.address-text{
+    color:#555;
+    font-size:12px;
+    line-height:1.6;
+    margin-top:6px;
+}
+
+.address-actions{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+}
+
+.address-actions button{
+    padding:7px 12px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:4px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.add-address{
+    width:100%;
+    height:45px;
+    background:var(--blue);
+    color:white;
+    border-radius:5px;
+    font-weight:700;
+}
+
+/* ================= NOTIFICATION ================= */
+
+.notification-panel{
+    position:fixed;
+    top:62px;
+    right:10px;
+    width:min(390px,calc(100vw - 20px));
+    max-height:75vh;
+    overflow:auto;
+    background:white;
+    z-index:2500;
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+    border-radius:8px;
+}
+
+.notification-head{
+    padding:15px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:800;
+}
+
+.notification-item{
+    padding:13px;
+    display:flex;
+    gap:11px;
+    border-bottom:1px solid #eee;
+    cursor:pointer;
+}
+
+.notification-item.unread{
+    background:#f3f8ff;
+}
+
+.notification-logo{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--blue);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.notification-title{
+    font-size:12px;
+    font-weight:800;
+}
+
+.notification-message{
+    font-size:11px;
+    color:#666;
+    margin-top:3px;
+    line-height:1.4;
+}
+
+.notification-time{
+    font-size:9px;
+    color:#999;
+    margin-top:5px;
+}
+
+/* ================= MODALS ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:5000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.modal-box{
+    width:100%;
+    max-width:450px;
+    background:white;
+    border-radius:12px;
+    max-height:90vh;
+    overflow:auto;
+    padding:20px;
+}
+
+.modal-title{
+    font-size:19px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.modal-input,
+.modal-select,
+.modal-textarea{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:6px;
+    padding:11px;
+    margin-bottom:10px;
+    outline:none;
+}
+
+.modal-textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.modal-actions{
+    display:flex;
+    gap:8px;
+}
+
+.modal-actions button{
+    flex:1;
+    min-height:43px;
+    border-radius:5px;
+    font-weight:700;
+}
+
+.bill-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    font-size:13px;
+}
+
+.bill-total{
+    border-top:1px solid #ddd;
+    margin-top:10px;
+    padding-top:13px;
+    display:flex;
+    justify-content:space-between;
+    font-size:19px;
+    font-weight:800;
+}
+
+/* ================= SUCCESS ================= */
+
+.success-screen{
+    position:fixed;
+    inset:0;
+    background:white;
+    z-index:9000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.success-circle{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#26a541;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    animation:pop .45s ease;
+}
+
+@keyframes pop{
+    0%{transform:scale(0)}
+    70%{transform:scale(1.12)}
+    100%{transform:scale(1)}
+}
+
+.success-title{
+    font-size:24px;
+    font-weight:800;
+    margin-top:18px;
+}
+
+.success-sub{
+    color:#777;
+    margin-top:5px;
+    font-size:12px;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:80px;
+    transform:translateX(-50%) translateY(20px);
+    background:#212121;
+    color:white;
+    padding:11px 16px;
+    border-radius:5px;
+    font-size:12px;
+    z-index:99999;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    max-width:90%;
+    text-align:center;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(min-width:600px){
+    .product-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(min-width:900px){
+    .product-grid{
+        grid-template-columns:repeat(5,1fr);
+    }
+
+    .bottom-nav{
+        display:none;
+    }
+
+    .main{
+        padding-bottom:30px;
+    }
+
+    .header-row{
+        padding-left:20px;
+        padding-right:20px;
+    }
+}
+
+@media(max-width:500px){
+    .logo{
+        min-width:65px;
+        font-size:20px;
+    }
+
+    .header-actions{
+        gap:10px;
+    }
+
+    .header-icon{
+        font-size:17px;
+    }
+
+    .hero-title{
+        font-size:20px;
+    }
+
+    .hero-icon{
+        font-size:50px;
+    }
+
+    .product-image-wrap{
+        height:155px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+                         LOGIN
+========================================================= -->
+
+<div id="auth-screen">
+
+    <div class="auth-box">
+
+        <div class="auth-logo">
+            Z
+        </div>
+
+        <div class="auth-title">
+            Welcome to Zivra
+        </div>
+
+        <div class="auth-subtitle">
+            Login once and continue shopping
+        </div>
+
+        <input
+            id="user-name"
+            class="auth-input"
+            type="text"
+            placeholder="Enter your full name"
+            autocomplete="name"
+        >
+
+        <input
+            id="user-phone"
+            class="auth-input"
+            type="tel"
+            maxlength="15"
+            placeholder="Enter phone number"
+            autocomplete="tel"
+        >
+
+        <button
+            id="login-btn"
+            class="login-btn"
+            onclick="handleLogin()"
+        >
+            LOGIN
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                         HEADER
+========================================================= -->
+
+<header class="top-header">
+
+    <div class="header-row">
+
+        <div class="logo" onclick="goHome()">
+            zivra
+            <small>SHOP SMART</small>
+        </div>
+
+        <div class="search-wrap">
+
+            <input
+                id="search-box"
+                type="search"
+                placeholder="Search products..."
+                oninput="searchProducts()"
+            >
+
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+        </div>
+
+        <div class="header-actions">
+
+            <div
+                class="header-icon"
+                onclick="toggleNotifications()"
+            >
+                <i class="fa-regular fa-bell"></i>
+                <span
+                    id="notification-badge"
+                    class="notification-badge hidden"
+                >0</span>
+            </div>
+
+            <div
+                class="header-icon"
+                onclick="showPage('profile')"
+            >
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="category-bar">
+
+        <div class="category-inner">
+
+            <button
+                class="category-btn active"
+                data-category="All"
+                onclick="filterByCategory('All')"
+            >
+                All
+            </button>
+
+            <button
+                class="category-btn"
+                data-category="T-shirt"
+                onclick="filterByCategory('T-shirt')"
+            >
+                T-Shirts
+            </button>
+
+            <button
+                class="category-btn"
+                data-category="Pant"
+                onclick="filterByCategory('Pant')"
+            >
+                Pants
+            </button>
+
+            <button
+                class="category-btn"
+                data-category="Other"
+                onclick="filterByCategory('Other')"
+            >
+                Other
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+                   NOTIFICATION PANEL
+========================================================= -->
+
+<div
+    id="notification-panel"
+    class="notification-panel hidden"
+>
+
+    <div class="notification-head">
+
+        <span>Notifications</span>
+
+        <button
+            onclick="markAllNotificationsRead()"
+            style="background:white;color:#2874f0;font-size:11px;font-weight:700"
+        >
+            Mark all read
+        </button>
+
+    </div>
+
+    <div id="notification-list"></div>
+
+</div>
+
+
+<!-- =========================================================
+                         MAIN
+========================================================= -->
+
+<main class="main">
+
+    <!-- HOME -->
+
+    <section
+        id="page-home"
+        class="page"
+    >
+
+        <div class="hero">
+
+            <div>
+
+                <div class="hero-title">
+                    Shop Smart with Zivra
+                </div>
+
+                <div class="hero-text">
+                    Latest products • Easy delivery • Easy returns
+                </div>
+
+                <button
+                    class="hero-btn"
+                    onclick="document.getElementById('product-section').scrollIntoView()"
+                >
+                    SHOP NOW
+                </button>
+
+            </div>
+
+            <div class="hero-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+        </div>
+
+
+        <div
+            id="product-section"
+            class="section-head"
+        >
+
+            <span class="section-title">
+                Products
+            </span>
+
+            <span
+                id="product-count"
+                style="font-size:11px;color:#777"
+            >
+                Loading...
+            </span>
+
+        </div>
+
+
+        <div
+            id="product-grid"
+            class="product-grid"
+        >
+
+            <div class="loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <br><br>
+                Loading products...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE -->
+
+    <section
+        id="page-profile"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+            My Account
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-top">
+
+                <div
+                    id="profile-avatar"
+                    class="avatar"
+                >
+                    Z
+                </div>
+
+                <div>
+
+                    <div
+                        id="profile-name"
+                        class="profile-name"
+                    >
+                        User
+                    </div>
+
+                    <div
+                        id="profile-phone"
+                        class="profile-phone"
+                    >
+                        Phone
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <input
+                    id="edit-name"
+                    class="profile-input"
+                    placeholder="Name"
+                >
+
+                <input
+                    id="edit-phone"
+                    class="profile-input"
+                    placeholder="Phone"
+                    readonly
+                >
+
+                <button
+                    class="btn btn-blue"
+                    style="width:100%"
+                    onclick="updateProfile()"
+                >
+                    Save Profile
+                </button>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <div
+                    class="profile-menu"
+                    onclick="showPage('my-orders')"
+                >
+
+                    <div class="profile-menu-left">
+
+                        <div class="menu-icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
+                        My Orders
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+
+                <div
+                    class="profile-menu"
+                    onclick="showPage('addresses')"
+                >
+
+                    <div class="profile-menu-left">
+
+                        <div class="menu-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        Manage Addresses
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+
+                <div
+                    class="profile-menu"
+                    onclick="showPage('wishlist')"
+                >
+
+                    <div class="profile-menu-left">
+
+                        <div class="menu-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+
+                        My Wishlist
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+
+                <div
+                    class="profile-menu"
+                    onclick="showPage('notifications')"
+                >
+
+                    <div class="profile-menu-left">
+
+                        <div class="menu-icon">
+                            <i class="fa-regular fa-bell"></i>
+                        </div>
+
+                        Notifications
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <button
+                    class="btn btn-light"
+                    style="width:100%"
+                    onclick="logout()"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORDERS -->
+
+    <section
+        id="page-my-orders"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+            My Orders
+        </div>
+
+        <div id="orders-container">
+
+            <div class="loading">
+                Loading orders...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADDRESSES -->
+
+    <section
+        id="page-addresses"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+            Saved Addresses
+        </div>
+
+        <div id="address-list"></div>
+
+        <button
+            class="add-address"
+            onclick="openAddressModal()"
+        >
+            <i class="fa-solid fa-plus"></i>
+            Add New Address
+        </button>
+
+    </section>
+
+
+    <!-- WISHLIST -->
+
+    <section
+        id="page-wishlist"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+            My Wishlist
+        </div>
+
+        <div
+            id="wishlist-grid"
+            class="product-grid"
+        ></div>
+
+    </section>
+
+
+    <!-- NOTIFICATIONS -->
+
+    <section
+        id="page-notifications"
+        class="page hidden"
+    >
+
+        <div class="page-title">
+            Notifications
+        </div>
+
+        <div id="full-notification-list"></div>
+
+    </section>
+
+
+    <!-- TRACKING -->
+
+    <section
+        id="page-tracking"
+        class="page hidden"
+    >
+
+        <button
+            onclick="showPage('my-orders')"
+            style="background:white;color:#2874f0;margin-bottom:10px;font-weight:700"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            My Orders
+        </button>
+
+
+        <div class="tracking-card">
+
+            <div class="track-product">
+
+                <img
+                    id="track-img"
+                    class="track-img"
+                    src=""
+                    alt=""
+                >
+
+                <div class="track-product-info">
+
+                    <div
+                        id="track-name"
+                        class="track-product-name"
+                    ></div>
+
+                    <div
+                        id="track-price"
+                        style="font-size:13px;font-weight:700;margin-top:5px"
+                    ></div>
+
+                    <div
+                        id="track-status"
+                        class="status-pill"
+                    >
+                        Order Confirmed
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="track-id-box">
+
+                <div>
+
+                    <div
+                        style="font-size:9px;color:#888"
+                    >
+                        ORDER TRACKING ID
+                    </div>
+
+                    <div
+                        id="track-id"
+                        class="track-id"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+                <button
+                    class="copy-btn"
+                    onclick="copyTrackingId()"
+                >
+                    <i class="fa-regular fa-copy"></i>
+                    COPY
+                </button>
+
+            </div>
+
+
+            <div
+                id="arriving-banner"
+                class="arriving hidden"
+            >
+                <i class="fa-solid fa-truck"></i>
+                Arriving Today
+            </div>
+
+
+            <div
+                id="tracking-area"
+                class="tracking"
+            >
+
+                <div class="tracking-line"></div>
+
+                <div
+                    id="tracking-progress"
+                    class="tracking-progress"
+                    style="height:0"
+                ></div>
+
+
+                <div
+                    class="track-step"
+                    data-step="confirmed"
+                >
+
+                    <div class="track-dot">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="track-title">
+                        Order Confirmed
+                    </div>
+
+                    <div
+                        id="date-confirmed"
+                        class="track-date"
+                    ></div>
+
+                    <div class="track-desc">
+                        Your order has been confirmed.
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="track-step"
+                    data-step="shipped"
+                >
+
+                    <div class="track-dot">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="track-title">
+                        Shipped
+                    </div>
+
+                    <div
+                        id="date-shipped"
+                        class="track-date"
+                    ></div>
+
+                    <div class="track-desc">
+                        Your item has been shipped.
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="track-step"
+                    data-step="out"
+                >
+
+                    <div class="track-dot">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+
+                    <div class="track-title">
+                        Out for Delivery
+                    </div>
+
+                    <div
+                        id="date-out"
+                        class="track-date"
+                    ></div>
+
+                    <div class="track-desc">
+                        Delivery partner is on the way.
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="track-step"
+                    data-step="delivered"
+                >
+
+                    <div class="track-dot">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+
+                    <div class="track-title">
+                        Delivered
+                    </div>
+
+                    <div
+                        id="date-delivered"
+                        class="track-date"
+                    ></div>
+
+                    <div class="track-desc">
+                        Your order has been delivered.
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="return-tracking"
+                    class="hidden"
+                >
+
+                    <div
+                        class="track-step"
+                        data-step="return-requested"
+                    >
+
+                        <div class="track-dot">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </div>
+
+                        <div class="track-title">
+                            Return Requested
+                        </div>
+
+                        <div
+                            id="date-return-requested"
+                            class="track-date"
+                        ></div>
+
+                    </div>
+
+
+                    <div
+                        class="track-step"
+                        data-step="pickup"
+                    >
+
+                        <div class="track-dot">
+                            <i class="fa-solid fa-person-walking-arrow-right"></i>
+                        </div>
+
+                        <div class="track-title">
+                            Pickup Scheduled
+                        </div>
+
+                        <div
+                            id="date-pickup"
+                            class="track-date"
+                        ></div>
+
+                    </div>
+
+
+                    <div
+                        class="track-step"
+                        data-step="return-complete"
+                    >
+
+                        <div class="track-dot">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+
+                        <div class="track-title">
+                            Return Complete
+                        </div>
+
+                        <div
+                            id="date-return-complete"
+                            class="track-date"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="track-complete"
+                class="complete hidden"
+            >
+                <i class="fa-solid fa-circle-check"></i>
+                Order Completed Successfully
+            </div>
+
+
+            <div
+                id="return-action"
+                class="hidden"
+                style="margin-top:15px"
+            >
+
+                <button
+                    class="btn btn-red"
+                    style="width:100%"
+                    onclick="openReturnModal()"
+                >
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Return Product
+                </button>
+
+            </div>
+
+
+            <div
+                id="rating-section"
+                class="hidden"
+                style="margin-top:20px;border-top:1px solid #eee;padding-top:18px;text-align:center"
+            >
+
+                <div
+                    style="font-size:13px;font-weight:700"
+                >
+                    Rate your experience
+                </div>
+
+                <div
+                    id="stars"
+                    style="font-size:28px;margin-top:8px;color:#ddd"
+                >
+
+                    <i
+                        class="fa-solid fa-star"
+                        onclick="submitRating(1)"
+                    ></i>
+
+                    <i
+                        class="fa-solid fa-star"
+                        onclick="submitRating(2)"
+                    ></i>
+
+                    <i
+                        class="fa-solid fa-star"
+                        onclick="submitRating(3)"
+                    ></i>
+
+                    <i
+                        class="fa-solid fa-star"
+                        onclick="submitRating(4)"
+                    ></i>
+
+                    <i
+                        class="fa-solid fa-star"
+                        onclick="submitRating(5)"
+                    ></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+                     BOTTOM NAVIGATION
+========================================================= -->
+
+<nav class="bottom-nav">
+
+    <div
+        class="bottom-item active"
+        data-page="home"
+        onclick="showPage('home')"
+    >
+        <i class="fa-solid fa-house"></i>
+        Home
+    </div>
+
+    <div
+        class="bottom-item"
+        data-page="my-orders"
+        onclick="showPage('my-orders')"
+    >
+        <i class="fa-solid fa-box"></i>
+        Orders
+    </div>
+
+    <div
+        class="bottom-item"
+        data-page="wishlist"
+        onclick="showPage('wishlist')"
+    >
+        <i class="fa-regular fa-heart"></i>
+        Wishlist
+    </div>
+
+    <div
+        class="bottom-item"
+        data-page="notifications"
+        onclick="showPage('notifications')"
+    >
+        <i class="fa-regular fa-bell"></i>
+        Alerts
+    </div>
+
+    <div
+        class="bottom-item"
+        data-page="profile"
+        onclick="showPage('profile')"
+    >
+        <i class="fa-regular fa-user"></i>
+        Account
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+                    PRODUCT DETAIL
+========================================================= -->
+
+<div
+    id="product-detail"
+    class="detail-page hidden"
+>
+
+    <div class="detail-header">
+
+        <button onclick="closeProduct()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <strong>
+            Product Details
+        </strong>
+
+    </div>
+
+
+    <div class="detail-content">
+
+        <div
+            id="detail-images"
+            class="image-slider"
+        ></div>
+
+
+        <div class="detail-info">
+
+            <div
+                id="detail-title"
+                class="detail-title"
+            ></div>
+
+            <div
+                id="detail-rating"
+                class="rating"
+            ></div>
+
+            <div
+                id="detail-price"
+                class="detail-price"
+            ></div>
+
+            <div
+                id="detail-description"
+                class="detail-desc"
+            ></div>
+
+
+            <div
+                id="size-section"
+                class="hidden"
+            >
+
+                <div class="size-title">
+                    Select Size
+                </div>
+
+                <div
+                    id="size-list"
+                    class="size-list"
+                ></div>
+
+            </div>
+
+
+            <div class="delivery-box">
+
+                <div style="font-size:13px;font-weight:700">
+
+                    <i
+                        class="fa-solid fa-truck"
+                        style="color:#2874f0"
+                    ></i>
+
+                    Delivery by
+                    <span
+                        id="delivery-date"
+                        style="color:#2874f0"
+                    ></span>
+
+                </div>
+
+                <div
+                    style="font-size:11px;color:#26a541;margin-top:8px;font-weight:700"
+                >
+
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Safe & Secure Shopping
+
+                </div>
+
+            </div>
+
+
+            <div
+                style="margin-top:22px"
+            >
+
+                <div
+                    style="font-size:17px;font-weight:800;margin-bottom:10px"
+                >
+                    Customer Reviews
+                </div>
+
+                <div
+                    id="reviews-container"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="detail-bottom">
+
+        <div class="address-preview">
+
+            <i
+                class="fa-solid fa-location-dot"
+                style="color:#2874f0"
+            ></i>
+
+            <span
+                id="current-address"
+                style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"
+            >
+                No address selected
+            </span>
+
+            <button
+                onclick="openAddressFromProduct()"
+                style="background:white;color:#2874f0;font-size:11px;font-weight:800"
+            >
+                CHANGE
+            </button>
+
+        </div>
+
+
+        <div class="detail-actions">
+
+            <button
+                class="btn btn-orange"
+                onclick="addToCart()"
+            >
+                <i class="fa-solid fa-cart-shopping"></i>
+                ADD TO CART
+            </button>
+
+            <button
+                id="buy-now"
+                class="btn btn-blue"
+                onclick="buyNow()"
+            >
+                BUY NOW
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                     ADDRESS MODAL
+========================================================= -->
+
+<div
+    id="address-modal"
+    class="modal hidden"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            Save Address
+        </div>
+
+        <input
+            id="addr-name"
+            class="modal-input"
+            placeholder="Name"
+        >
+
+        <input
+            id="addr-phone"
+            class="modal-input"
+            placeholder="Phone"
+        >
+
+        <textarea
+            id="addr-full"
+            class="modal-textarea"
+            placeholder="Full Address / House No / Road"
+        ></textarea>
+
+        <input
+            id="addr-city"
+            class="modal-input"
+            placeholder="City"
+        >
+
+        <input
+            id="addr-landmark"
+            class="modal-input"
+            placeholder="Landmark"
+        >
+
+        <input
+            id="addr-pin"
+            class="modal-input"
+            type="tel"
+            maxlength="6"
+            placeholder="PIN Code"
+        >
+
+        <div class="modal-actions">
+
+            <button
+                class="btn-light"
+                onclick="closeAddressModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn-blue"
+                onclick="saveAddress()"
+            >
+                Save Address
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                     BILL MODAL
+========================================================= -->
+
+<div
+    id="bill-modal"
+    class="modal hidden"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            Order Summary
+        </div>
+
+        <div id="bill-details"></div>
+
+        <div class="bill-total">
+
+            <span>
+                Total
+            </span>
+
+            <span
+                id="bill-total"
+                style="color:#2874f0"
+            >
+                ₹0
+            </span>
+
+        </div>
+
+        <div
+            class="modal-actions"
+            style="margin-top:15px"
+        >
+
+            <button
+                class="btn-light"
+                onclick="closeBill()"
+            >
+                Back
+            </button>
+
+            <button
+                class="btn-blue"
+                onclick="confirmFinalOrder()"
+            >
+                PLACE ORDER
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                     CANCEL MODAL
+========================================================= -->
+
+<div
+    id="cancel-modal"
+    class="modal hidden"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            Cancel Order
+        </div>
+
+        <select
+            id="cancel-reason"
+            class="modal-select"
+        >
+
+            <option>
+                Changed my mind
+            </option>
+
+            <option>
+                Ordered by mistake
+            </option>
+
+            <option>
+                Wrong address selected
+            </option>
+
+            <option>
+                Delivery taking too long
+            </option>
+
+        </select>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn-light"
+                onclick="closeCancelModal()"
+            >
+                Keep Order
+            </button>
+
+            <button
+                class="btn-red"
+                onclick="confirmCancel()"
+            >
+                Cancel Order
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                     RETURN MODAL
+========================================================= -->
+
+<div
+    id="return-modal"
+    class="modal hidden"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-title">
+            Return Product
+        </div>
+
+        <select
+            id="return-reason"
+            class="modal-select"
+        >
+
+            <option>
+                Product Damaged
+            </option>
+
+            <option>
+                Wrong Product
+            </option>
+
+            <option>
+                Product / Part Missing
+            </option>
+
+            <option>
+                Product Not Satisfactory
+            </option>
+
+        </select>
+
+        <textarea
+            id="return-comment"
+            class="modal-textarea"
+            placeholder="Please describe the problem..."
+        ></textarea>
+
+        <div class="modal-actions">
+
+            <button
+                class="btn-light"
+                onclick="closeReturnModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn-red"
+                onclick="confirmReturnRequest()"
+            >
+                Confirm Return
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                     SUCCESS SCREEN
+========================================================= -->
+
+<div
+    id="success-screen"
+    class="success-screen hidden"
+>
+
+    <div class="success-circle">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div class="success-title">
+        Order Confirmed!
+    </div>
+
+    <div class="success-sub">
+        Your order has been placed successfully.
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+                         TOAST
+========================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<!-- =========================================================
+                         FIREBASE
+========================================================= -->
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    update,
+    push,
+    onValue,
+    runTransaction,
+    remove
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+
+/* =========================================================
+                    FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+    "AIzaSyB7Sn_MBdWfzFSy8WGQptVzQxg6vyjHz1k",
+
+    authDomain:
+    "zivra-2.firebaseapp.com",
+
+    databaseURL:
+    "https://zivra-2-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+    "zivra-2",
+
+    storageBucket:
+    "zivra-2.firebasestorage.app",
+
+    messagingSenderId:
+    "288815630135",
+
+    appId:
+    "1:288815630135:web:7728eb5e892af357313cb2"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+
+/* =========================================================
+                       GLOBAL STATE
+========================================================= */
+
+let currentUser =
+    JSON.parse(localStorage.getItem("zivra_user")) || null;
+
+let allProducts = {};
+
+let activeProductId = null;
+
+let activeOrderId = null;
+
+let selectedSize = null;
+
+let selectedCategory = "All";
+
+let timerInterval = null;
+
+let ordersCache = {};
+
+let notificationCache = {};
+
+let listenersStarted = false;
+
+let lastOrderStatuses = {};
+
+
+/* =========================================================
+                         HELPERS
+========================================================= */
+
+function esc(value){
+
+    if(value === null || value === undefined){
+        return "";
+    }
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+}
+
+
+function money(value){
+
+    const number = Number(value || 0);
+
+    return "₹" + number.toLocaleString("en-IN");
+
+}
+
+
+function nowText(){
+
+    return new Date().toLocaleString(
+        "en-IN",
+        {
+            day:"numeric",
+            month:"short",
+            year:"numeric",
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+function dateText(date){
+
+    return new Date(date).toLocaleDateString(
+        "en-IN",
+        {
+            day:"numeric",
+            month:"short",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+function toast(message){
+
+    const el =
+        document.getElementById("toast");
+
+    el.innerText = message;
+
+    el.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer =
+        setTimeout(
+            () => el.classList.remove("show"),
+            2500
+        );
+
+}
+
+
+/* =========================================================
+                     LOGIN
+========================================================= */
+
+window.handleLogin = async function(){
+
+    const name =
+        document.getElementById("user-name")
+        .value
+        .trim();
+
+    const phone =
+        document.getElementById("user-phone")
+        .value
+        .trim();
+
+    if(!name){
+
+        toast("Please enter your name");
+
+        return;
+
+    }
+
+    if(!phone || phone.length < 8){
+
+        toast("Please enter a valid phone number");
+
+        return;
+
+    }
+
+
+    /*
+        IMPORTANT:
+
+        Login is intentionally NOT waiting for Firebase.
+
+        User panel opens immediately.
+        Firebase profile sync happens in background.
+
+        This removes the previous "Checking..." delay.
+    */
+
+    currentUser = {
+        name:name,
+        phone:phone
+    };
+
+    localStorage.setItem(
+        "zivra_user",
+        JSON.stringify(currentUser)
+    );
+
+
+    document
+        .getElementById("auth-screen")
+        .classList.add("hidden");
+
+
+    updateProfileUI();
+
+    showPage("home");
+
+    initRealtimeApp();
+
+
+    /*
+        Background Firebase sync.
+    */
+
+    try{
+
+        const userRef =
+            ref(db,"users/"+phone);
+
+        get(userRef)
+        .then(async snapshot => {
+
+            if(!snapshot.exists()){
+
+                await set(
+                    userRef,
+                    {
+                        name:name,
+                        phone:phone,
+                        addresses:{},
+                        selectedAddrId:null
+                    }
+                );
+
+            }
+            else{
+
+                const existing =
+                    snapshot.val() || {};
+
+                await update(
+                    userRef,
+                    {
+                        name:name,
+                        phone:phone
+                    }
+                );
+
+                /*
+                    Existing selected address etc.
+                    is intentionally preserved.
+                */
+
+                if(existing.name){
+
+                    currentUser.name =
+                        existing.name;
+
+                    localStorage.setItem(
+                        "zivra_user",
+                        JSON.stringify(currentUser)
+                    );
+
+                    updateProfileUI();
+
+                }
+
+            }
+
+        })
+        .catch(error => {
+
+            console.warn(
+                "Background user sync failed:",
+                error
+            );
+
+        });
+
+    }
+    catch(error){
+
+        console.warn(error);
+
+    }
+
+};
+
+
+/* =========================================================
+                   PROFILE UI
+========================================================= */
+
+function updateProfileUI(){
+
+    if(!currentUser) return;
+
+    const first =
+        currentUser.name
+            .trim()
+            .charAt(0)
+            .toUpperCase() || "Z";
+
+
+    document.getElementById(
+        "profile-avatar"
+    ).innerText = first;
+
+
+    document.getElementById(
+        "profile-name"
+    ).innerText =
+        currentUser.name;
+
+
+    document.getElementById(
+        "profile-phone"
+    ).innerText =
+        currentUser.phone;
+
+
+    document.getElementById(
+        "edit-name"
+    ).value =
+        currentUser.name;
+
+
+    document.getElementById(
+        "edit-phone"
+    ).value =
+        currentUser.phone;
+
+}
+
+
+/* =========================================================
+                       PAGE SYSTEM
+========================================================= */
+
+window.showPage = function(page){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(el =>
+            el.classList.add("hidden")
+        );
+
+
+    const target =
+        document.getElementById(
+            "page-"+page
+        );
+
+    if(target){
+
+        target.classList.remove("hidden");
+
+    }
+
+
+    document
+        .querySelectorAll(".bottom-item")
+        .forEach(el =>
+            el.classList.remove("active")
+        );
+
+
+    const nav =
+        document.querySelector(
+            `.bottom-item[data-page="${page}"]`
+        );
+
+    if(nav){
+
+        nav.classList.add("active");
+
+    }
+
+
+    document
+        .getElementById("notification-panel")
+        .classList.add("hidden");
+
+
+    if(page === "home"){
+
+        window.scrollTo(0,0);
+
+    }
+
+
+    if(page === "profile"){
+
+        updateProfileUI();
+
+    }
+
+
+    if(page === "my-orders"){
+
+        renderOrders();
+
+    }
+
+
+    if(page === "addresses"){
+
+        loadAddresses();
+
+    }
+
+
+    if(page === "wishlist"){
+
+        renderWishlist();
+
+    }
+
+
+    if(page === "notifications"){
+
+        renderNotifications();
+
+        markAllNotificationsRead();
+
+    }
+
+};
+
+
+window.goHome = function(){
+
+    showPage("home");
+
+};
+
+
+/* =========================================================
+                   REALTIME APP INIT
+========================================================= */
+
+function initRealtimeApp(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+    if(listenersStarted){
+
+        return;
+
+    }
+
+    listenersStarted = true;
+
+
+    /*
+        PRODUCTS REAL TIME
+    */
+
+    onValue(
+        ref(db,"products"),
+        snapshot => {
+
+            allProducts =
+                snapshot.val() || {};
+
+            applyCurrentFilter();
+
+        },
+        error => {
+
+            console.error(
+                "Products error:",
+                error
+            );
+
+            document.getElementById(
+                "product-grid"
+            ).innerHTML = `
+                <div class="empty"
+                     style="grid-column:1/-1">
+                    <i class="fa-solid fa-cloud-exclamation"></i>
+                    <br>
+                    Products load nahi ho paaye.
+                    <br><br>
+                    <button
+                        onclick="location.reload()"
+                        class="btn btn-blue"
+                        style="padding:10px 18px"
+                    >
+                        Retry
+                    </button>
+                </div>
+            `;
+
+        }
+    );
+
+
+    /*
+        ORDERS REAL TIME
+
+        Admin panel se status update hote hi
+        user panel automatically update hoga.
+    */
+
+    onValue(
+        ref(db,"orders"),
+        snapshot => {
+
+            ordersCache =
+                snapshot.val() || {};
+
+            detectOrderNotifications();
+
+            renderOrders();
+
+            if(activeOrderId){
+
+                const order =
+                    ordersCache[activeOrderId];
+
+                if(order){
+
+                    renderTracking(order);
+
+                }
+
+            }
+
+        },
+        error => {
+
+            console.error(
+                "Orders error:",
+                error
+            );
+
+        }
+    );
+
+
+    /*
+        USER PROFILE REAL TIME
+    */
+
+    onValue(
+        ref(db,"users/"+currentUser.phone),
+        snapshot => {
+
+            const user =
+                snapshot.val();
+
+            if(!user){
+
+                return;
+
+            }
+
+
+            if(user.name){
+
+                currentUser.name =
+                    user.name;
+
+                localStorage.setItem(
+                    "zivra_user",
+                    JSON.stringify(currentUser)
+                );
+
+                updateProfileUI();
+
+            }
+
+        }
+    );
+
+
+    /*
+        Wishlist real-time
+    */
+
+    onValue(
+        ref(db,"users/"+currentUser.phone+"/wishlist"),
+        snapshot => {
+
+            window.firebaseWishlist =
+                snapshot.val() || {};
+
+            renderWishlist();
+
+        }
+    );
+
+
+    /*
+        Notifications
+
+        If notifications are written by admin/backend,
+        they will appear here.
+
+        Order-status notifications are also generated
+        locally from the real-time order stream.
+    */
+
+    onValue(
+        ref(db,"notifications/"+currentUser.phone),
+        snapshot => {
+
+            notificationCache =
+                snapshot.val() || {};
+
+            renderNotifications();
+
+            updateNotificationBadge();
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+                  PRODUCT RENDER
+========================================================= */
+
+function getProductImage(product){
+
+    if(
+        product &&
+        Array.isArray(product.images) &&
+        product.images.length
+    ){
+
+        return product.images[0];
+
+    }
+
+    if(
+        product &&
+        typeof product.images === "object"
+    ){
+
+        const arr =
+            Object.values(product.images);
+
+        if(arr.length){
+
+            return arr[0];
+
+        }
+
+    }
+
+    return product?.image || "";
+
+}
+
+
+function getProductImages(product){
+
+    if(
+        product &&
+        Array.isArray(product.images) &&
+        product.images.length
+    ){
+
+        return product.images;
+
+    }
+
+    if(
+        product &&
+        typeof product.images === "object"
+    ){
+
+        return Object.values(product.images);
+
+    }
+
+    if(product?.image){
+
+        return [product.image];
+
+    }
+
+    return [];
+
+}
+
+
+function productCategory(product){
+
+    return (
+        product.type ||
+        product.category ||
+        "Other"
+    );
+
+}
+
+
+function applyCurrentFilter(){
+
+    let filtered = {};
+
+    for(const id in allProducts){
+
+        const p =
+            allProducts[id];
+
+        if(!p) continue;
+
+        if(p.outOfStock === true){
+
+            continue;
+
+        }
+
+        if(
+            Number(p.stock) === 0 &&
+            p.stock !== undefined
+        ){
+
+            continue;
+
+        }
+
+        if(
+            selectedCategory !== "All" &&
+            productCategory(p) !== selectedCategory
+        ){
+
+            continue;
+
+        }
+
+        filtered[id] = p;
+
+    }
+
+
+    renderProducts(filtered);
+
+}
+
+
+function renderProducts(products){
+
+    const grid =
+        document.getElementById(
+            "product-grid"
+        );
+
+
+    const ids =
+        Object.keys(products || {});
+
+
+    document.getElementById(
+        "product-count"
+    ).innerText =
+        ids.length+" products";
+
+
+    if(!ids.length){
+
+        grid.innerHTML = `
+            <div
+                class="empty"
+                style="grid-column:1/-1"
+            >
+                <i class="fa-solid fa-box-open"></i>
+                <br>
+                No products available.
+                <br><br>
+                Admin panel se products add/check karein.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    grid.innerHTML = ids.map(id => {
+
+        const p =
+            products[id];
+
+        const img =
+            getProductImage(p);
+
+
+        const price =
+            Number(p.price || 0);
+
+        const mrp =
+            Number(p.mrp || 0);
+
+
+        const discount =
+            mrp > price
+                ? Math.round(
+                    ((mrp-price)/mrp)*100
+                  )
+                : 0;
+
+
+        const stock =
+            Number(p.stock);
+
+
+        const warning =
+            stock > 0 &&
+            stock <= 3
+                ? `
+                    <div class="stock-warning">
+                        Only ${stock} left
+                    </div>
+                  `
+                : "";
+
+
+        const rating =
+            p.rating ||
+            p.averageRating ||
+            4;
+
+
+        const liked =
+            isWishlisted(id);
+
+
+        return `
+
+            <div
+                class="product-card"
+                onclick="openProduct('${esc(id)}')"
+            >
+
+                <div class="product-image-wrap">
+
+                    <img
+                        class="product-image"
+                        src="${esc(img)}"
+                        loading="lazy"
+                        onerror="this.style.opacity='.2'"
+                    >
+
+                    <button
+                        class="wishlist-btn ${liked ? "active":""}"
+                        onclick="event.stopPropagation();toggleWishlist('${esc(id)}')"
+                    >
+                        <i class="${liked ? "fa-solid":"fa-regular"} fa-heart"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="product-name">
+                    ${esc(p.name || "Product")}
+                </div>
+
+
+                <div class="rating">
+                    ${Number(rating).toFixed(1)}
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+
+                <div class="price-row">
+
+                    <span class="price">
+                        ${money(price)}
+                    </span>
+
+                    ${
+                        mrp > price
+                        ? `
+                            <span class="mrp">
+                                ${money(mrp)}
+                            </span>
+
+                            <span class="discount">
+                                ${discount}% off
+                            </span>
+                          `
+                        : ""
+                    }
+
+                </div>
+
+
+                ${warning}
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+window.searchProducts = function(){
+
+    const query =
+        document.getElementById(
+            "search-box"
+        ).value
+        .trim()
+        .toLowerCase();
+
+
+    let filtered = {};
+
+
+    for(const id in allProducts){
+
+        const p =
+            allProducts[id];
+
+        const name =
+            String(p.name || "")
+            .toLowerCase();
+
+        const description =
+            String(p.description || "")
+            .toLowerCase();
+
+        const category =
+            productCategory(p)
+            .toLowerCase();
+
+
+        const match =
+            !query ||
+            name.includes(query) ||
+            description.includes(query) ||
+            category.includes(query);
+
+
+        if(
+            match &&
+            selectedCategory !== "All" &&
+            productCategory(p) !== selectedCategory
+        ){
+
+            continue;
+
+        }
+
+
+        if(
+            match &&
+            p.outOfStock !== true
+        ){
+
+            filtered[id] = p;
+
+        }
+
+    }
+
+
+    renderProducts(filtered);
+
+};
+
+
+window.filterByCategory = function(category){
+
+    selectedCategory =
+        category;
+
+
+    document
+        .querySelectorAll(".category-btn")
+        .forEach(btn => {
+
+            btn.classList.toggle(
+                "active",
+                btn.dataset.category === category
+            );
+
+        });
+
+
+    applyCurrentFilter();
+
+};
+
+
+/* =========================================================
+                  PRODUCT DETAIL
+========================================================= */
+
+window.openProduct = async function(id){
+
+    const p =
+        allProducts[id];
+
+    if(!p){
+
+        toast("Product not found");
+
+        return;
+
+    }
+
+
+    activeProductId =
+        id;
+
+    selectedSize =
+        null;
+
+
+    const detail =
+        document.getElementById(
+            "product-detail"
+        );
+
+    detail.classList.remove("hidden");
+
+
+    const images =
+        getProductImages(p);
+
+
+    document.getElementById(
+        "detail-images"
+    ).innerHTML =
+        images.length
+        ? images.map(img => `
+            <img
+                class="slider-image"
+                src="${esc(img)}"
+                onerror="this.style.display='none'"
+            >
+          `).join("")
+        : `
+            <div
+                style="min-width:100%;height:330px;display:flex;align-items:center;justify-content:center;color:#aaa"
+            >
+                No image
+            </div>
+          `;
+
+
+    document.getElementById(
+        "detail-title"
+    ).innerText =
+        p.name || "Product";
+
+
+    const rating =
+        Number(
+            p.rating ||
+            p.averageRating ||
+            4
+        );
+
+
+    document.getElementById(
+        "detail-rating"
+    ).innerHTML =
+        `${rating.toFixed(1)}
+         <i class="fa-solid fa-star"></i>`;
+
+
+    document.getElementById(
+        "detail-price"
+    ).innerHTML =
+        `${money(p.price)}
+         ${
+            p.mrp
+            ? `<span class="detail-mrp">${money(p.mrp)}</span>`
+            : ""
+         }`;
+
+
+    document.getElementById(
+        "detail-description"
+    ).innerText =
+        p.description ||
+        "Quality product from Zivra.";
+
+
+    /*
+        Sizes
+    */
+
+    const sizeSection =
+        document.getElementById(
+            "size-section"
+        );
+
+    const sizeList =
+        document.getElementById(
+            "size-list"
+        );
+
+
+    if(productCategory(p) !== "Other"){
+
+        sizeSection.classList.remove(
+            "hidden"
+        );
+
+
+        const sizes =
+            productCategory(p) === "T-shirt"
+            ? ["S","M","L","XL","XXL","XXXL"]
+            : ["28","30","32","34","36","38","40","42","44"];
+
+
+        sizeList.innerHTML =
+            sizes.map(size => {
+
+                let available = true;
+
+
+                if(
+                    p.availableSizes &&
+                    typeof p.availableSizes === "object"
+                ){
+
+                    available =
+                        p.availableSizes[size] === true ||
+                        p.availableSizes[size] === "true";
+
+                }
+
+
+                return `
+
+                    <button
+                        class="size ${available ? "":"disabled"}"
+                        ${available ? `onclick="selectSize(this,'${size}')"`:"disabled"}
+                    >
+                        ${size}
+                    </button>
+
+                `;
+
+            }).join("");
+
+    }
+    else{
+
+        sizeSection.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    /*
+        Delivery date
+    */
+
+    const delivery =
+        new Date();
+
+    delivery.setDate(
+        delivery.getDate()+6
+    );
+
+
+    document.getElementById(
+        "delivery-date"
+    ).innerText =
+        dateText(delivery);
+
+
+    updateCurrentAddressPreview();
+
+
+    loadReviews(id);
+
+};
+
+
+/* =========================================================
+                    SIZE SELECT
+========================================================= */
+
+window.selectSize = function(button,size){
+
+    document
+        .querySelectorAll(
+            "#size-list .size"
+        )
+        .forEach(el =>
+            el.classList.remove("selected")
+        );
+
+
+    button.classList.add("selected");
+
+    selectedSize =
+        size;
+
+};
+
+
+/* =========================================================
+                   CLOSE PRODUCT
+========================================================= */
+
+window.closeProduct = function(){
+
+    document
+        .getElementById("product-detail")
+        .classList.add("hidden");
+
+
+    clearInterval(timerInterval);
+
+    activeProductId =
+        null;
+
+};
+
+
+/* =========================================================
+                  ADDRESS PREVIEW
+========================================================= */
+
+async function updateCurrentAddressPreview(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    try{
+
+        const snapshot =
+            await get(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                )
+            );
+
+
+        const user =
+            snapshot.val() || {};
+
+
+        const address =
+            user.addresses &&
+            user.selectedAddrId
+                ? user.addresses[user.selectedAddrId]
+                : null;
+
+
+        document.getElementById(
+            "current-address"
+        ).innerText =
+            address
+            ? `${address.full}, ${address.city} - ${address.pin}`
+            : "No address selected";
+
+
+    }
+    catch(error){
+
+        console.warn(error);
+
+    }
+
+}
+
+
+window.openAddressFromProduct =
+function(){
+
+    closeProduct();
+
+    showPage("addresses");
+
+};
+
+
+/* =========================================================
+                  ADDRESS MODAL
+========================================================= */
+
+window.openAddressModal =
+function(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "addr-name"
+    ).value =
+        currentUser.name;
+
+
+    document.getElementById(
+        "addr-phone"
+    ).value =
+        currentUser.phone;
+
+
+    document.getElementById(
+        "addr-full"
+    ).value = "";
+
+
+    document.getElementById(
+        "addr-city"
+    ).value = "";
+
+
+    document.getElementById(
+        "addr-landmark"
+    ).value = "";
+
+
+    document.getElementById(
+        "addr-pin"
+    ).value = "";
+
+
+    document
+        .getElementById("address-modal")
+        .classList.remove("hidden");
+
+};
+
+
+window.closeAddressModal =
+function(){
+
+    document
+        .getElementById("address-modal")
+        .classList.add("hidden");
+
+};
+
+
+/* =========================================================
+                    SAVE ADDRESS
+========================================================= */
+
+window.saveAddress = async function(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    const full =
+        document.getElementById(
+            "addr-full"
+        ).value.trim();
+
+    const city =
+        document.getElementById(
+            "addr-city"
+        ).value.trim();
+
+    const landmark =
+        document.getElementById(
+            "addr-landmark"
+        ).value.trim();
+
+    const pin =
+        document.getElementById(
+            "addr-pin"
+        ).value.trim();
+
+
+    if(!full){
+
+        toast("Full address required");
+
+        return;
+
+    }
+
+
+    if(!city){
+
+        toast("City required");
+
+        return;
+
+    }
+
+
+    if(!/^\d{6}$/.test(pin)){
+
+        toast("Enter valid 6 digit PIN");
+
+        return;
+
+    }
+
+
+    const addrId =
+        "ADDR_"+Date.now();
+
+
+    const address = {
+
+        id:addrId,
+
+        name:currentUser.name,
+
+        phone:currentUser.phone,
+
+        full:full,
+
+        city:city,
+
+        landmark:landmark,
+
+        pin:pin,
+
+        createdAt:Date.now()
+
+    };
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "users/"+currentUser.phone+"/addresses"
+            ),
+            {
+                [addrId]:address
+            }
+        );
+
+
+        /*
+            Newly saved address automatically selected.
+        */
+
+        await update(
+            ref(
+                db,
+                "users/"+currentUser.phone
+            ),
+            {
+                selectedAddrId:addrId
+            }
+        );
+
+
+        closeAddressModal();
+
+        loadAddresses();
+
+        updateCurrentAddressPreview();
+
+        toast("Address saved successfully");
+
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Address save failed. Check internet."
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                     LOAD ADDRESSES
+========================================================= */
+
+window.loadAddresses =
+async function(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    const list =
+        document.getElementById(
+            "address-list"
+        );
+
+
+    list.innerHTML =
+        `<div class="loading">
+            Loading addresses...
+        </div>`;
+
+
+    try{
+
+        const snapshot =
+            await get(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                )
+            );
+
+
+        const user =
+            snapshot.val() || {};
+
+
+        const addresses =
+            user.addresses || {};
+
+
+        const ids =
+            Object.keys(addresses);
+
+
+        if(!ids.length){
+
+            list.innerHTML = `
+                <div class="empty"
+                     style="margin-bottom:10px">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <br>
+                    No saved address
+                    <br>
+                    Add your delivery address.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        list.innerHTML =
+            ids.reverse().map(id => {
+
+                const a =
+                    addresses[id];
+
+                const selected =
+                    id === user.selectedAddrId;
+
+
+                return `
+
+                    <div
+                        class="address-card ${selected ? "selected":""}"
+                    >
+
+                        <div class="address-head">
+
+                            <div class="address-name">
+
+                                ${esc(a.name || currentUser.name)}
+
+                                ${
+                                    selected
+                                    ? `
+                                        <span
+                                            style="color:#2874f0;font-size:9px;margin-left:5px"
+                                        >
+                                            SELECTED
+                                        </span>
+                                      `
+                                    :""
+                                }
+
+                            </div>
+
+                            <div
+                                style="font-size:11px;color:#666"
+                            >
+                                ${esc(a.phone || currentUser.phone)}
+                            </div>
+
+                        </div>
+
+
+                        <div class="address-text">
+
+                            ${esc(a.full)}
+
+                            <br>
+
+                            ${esc(a.city)}
+
+                            ${
+                                a.landmark
+                                ? `<br>Landmark: ${esc(a.landmark)}`
+                                :""
+                            }
+
+                            <br>
+
+                            PIN:
+                            ${esc(a.pin)}
+
+                        </div>
+
+
+                        <div class="address-actions">
+
+                            ${
+                                !selected
+                                ? `
+                                    <button
+                                        onclick="selectAddress('${esc(id)}')"
+                                        style="color:#2874f0"
+                                    >
+                                        Select
+                                    </button>
+                                  `
+                                : ""
+                            }
+
+
+                            <button
+                                onclick="deleteAddress('${esc(id)}')"
+                                style="color:#d32f2f"
+                            >
+                                Delete
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        list.innerHTML =
+            `<div class="empty">
+                Unable to load addresses.
+             </div>`;
+
+    }
+
+};
+
+
+/* =========================================================
+                   SELECT ADDRESS
+========================================================= */
+
+window.selectAddress =
+async function(id){
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "users/"+currentUser.phone
+            ),
+            {
+                selectedAddrId:id
+            }
+        );
+
+
+        loadAddresses();
+
+        updateCurrentAddressPreview();
+
+        toast("Delivery address selected");
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast("Unable to select address");
+
+    }
+
+};
+
+
+/* =========================================================
+                   DELETE ADDRESS
+========================================================= */
+
+window.deleteAddress =
+async function(id){
+
+    if(
+        !confirm(
+            "Delete this address?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    try{
+
+        const userSnapshot =
+            await get(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                )
+            );
+
+
+        const user =
+            userSnapshot.val() || {};
+
+
+        await remove(
+            ref(
+                db,
+                "users/"+currentUser.phone+
+                "/addresses/"+id
+            )
+        );
+
+
+        if(user.selectedAddrId === id){
+
+            await update(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                ),
+                {
+                    selectedAddrId:null
+                }
+            );
+
+        }
+
+
+        loadAddresses();
+
+        updateCurrentAddressPreview();
+
+        toast("Address deleted");
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast("Delete failed");
+
+    }
+
+};
+
+
+/* =========================================================
+                       PROFILE UPDATE
+========================================================= */
+
+window.updateProfile =
+async function(){
+
+    const name =
+        document.getElementById(
+            "edit-name"
+        ).value.trim();
+
+
+    if(!name){
+
+        toast("Name cannot be empty");
+
+        return;
+
+    }
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "users/"+currentUser.phone
+            ),
+            {
+                name:name
+            }
+        );
+
+
+        currentUser.name =
+            name;
+
+
+        localStorage.setItem(
+            "zivra_user",
+            JSON.stringify(currentUser)
+        );
+
+
+        updateProfileUI();
+
+        toast("Profile updated");
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast("Profile update failed");
+
+    }
+
+};
+
+
+/* =========================================================
+                         BUY NOW
+========================================================= */
+
+window.buyNow =
+async function(){
+
+    if(!activeProductId){
+
+        return;
+
+    }
+
+
+    const p =
+        allProducts[activeProductId];
+
+
+    if(!p){
+
+        return;
+
+    }
+
+
+    if(
+        productCategory(p) !== "Other" &&
+        !selectedSize
+    ){
+
+        toast("Please select a size");
+
+        return;
+
+    }
+
+
+    try{
+
+        const snapshot =
+            await get(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                )
+            );
+
+
+        const user =
+            snapshot.val() || {};
+
+
+        if(
+            !user.addresses ||
+            !user.selectedAddrId ||
+            !user.addresses[user.selectedAddrId]
+        ){
+
+            toast(
+                "Please save a delivery address first"
+            );
+
+
+            closeProduct();
+
+            showPage("addresses");
+
+            setTimeout(
+                () => openAddressModal(),
+                200
+            );
+
+            return;
+
+        }
+
+
+        showBill(p,user.addresses[user.selectedAddrId]);
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast("Unable to verify address");
+
+    }
+
+};
+
+
+/* =========================================================
+                         BILL
+========================================================= */
+
+function showBill(product,address){
+
+    const productPrice =
+        Number(product.price || 0);
+
+    const platformFee =
+        Number(
+            product.platformFee ??
+            9
+        );
+
+    const deliveryCharge =
+        Number(
+            product.deliveryCharge ??
+            29
+        );
+
+
+    const total =
+        productPrice +
+        platformFee +
+        deliveryCharge;
+
+
+    const discount =
+        Math.max(
+            0,
+            Number(product.mrp || productPrice) -
+            productPrice
+        );
+
+
+    document.getElementById(
+        "bill-details"
+    ).innerHTML = `
+
+        <div class="bill-row">
+            <span>Product</span>
+            <strong>
+                ${esc(product.name)}
+            </strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Product Price</span>
+            <span>
+                ${money(productPrice)}
+            </span>
+        </div>
+
+        <div class="bill-row">
+            <span>Platform Fee</span>
+            <span>
+                ${money(platformFee)}
+            </span>
+        </div>
+
+        <div class="bill-row">
+            <span>Delivery Charge</span>
+            <span>
+                ${money(deliveryCharge)}
+            </span>
+        </div>
+
+        ${
+            discount > 0
+            ? `
+                <div
+                    class="bill-row"
+                    style="color:#26a541;font-weight:700"
+                >
+                    <span>Product Discount</span>
+                    <span>
+                        -${money(discount)}
+                    </span>
+                </div>
+              `
+            :""
+        }
+
+        <div
+            style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;font-size:11px;color:#777"
+        >
+            Delivery to:
+            ${esc(address.full)},
+            ${esc(address.city)}
+            -
+            ${esc(address.pin)}
+        </div>
+
+    `;
+
+
+    document.getElementById(
+        "bill-total"
+    ).innerText =
+        money(total);
+
+
+    document
+        .getElementById("bill-modal")
+        .classList.remove("hidden");
+
+}
+
+
+window.closeBill =
+function(){
+
+    document
+        .getElementById("bill-modal")
+        .classList.add("hidden");
+
+};
+
+
+/* =========================================================
+                       PLACE ORDER
+========================================================= */
+
+window.confirmFinalOrder =
+async function(){
+
+    if(!activeProductId){
+
+        return;
+
+    }
+
+
+    const product =
+        allProducts[activeProductId];
+
+
+    if(!product){
+
+        return;
+
+    }
+
+
+    try{
+
+        /*
+            Get current user/address
+        */
+
+        const userSnapshot =
+            await get(
+                ref(
+                    db,
+                    "users/"+currentUser.phone
+                )
+            );
+
+
+        const user =
+            userSnapshot.val() || {};
+
+
+        const address =
+            user.addresses &&
+            user.selectedAddrId
+            ? user.addresses[user.selectedAddrId]
+            : null;
+
+
+        if(!address){
+
+            closeBill();
+
+            toast("Please select delivery address");
+
+            showPage("addresses");
+
+            return;
+
+        }
+
+
+        /*
+            Stock transaction.
+
+            If stock field exists, reduce safely.
+        */
+
+        if(
+            product.stock !== undefined &&
+            product.stock !== null
+        ){
+
+            const stockRef =
+                ref(
+                    db,
+                    "products/"+activeProductId+"/stock"
+                );
+
+
+            const transaction =
+                await runTransaction(
+                    stockRef,
+                    current => {
+
+                        const value =
+                            Number(current || 0);
+
+                        if(value <= 0){
+
+                            return;
+
+                        }
+
+                        return value-1;
+
+                    }
+                );
+
+
+            if(!transaction.committed){
+
+                toast("Product is out of stock");
+
+                return;
+
+            }
+
+        }
+
+
+        const productPrice =
+            Number(product.price || 0);
+
+        const platformFee =
+            Number(
+                product.platformFee ??
+                9
+            );
+
+        const deliveryCharge =
+            Number(
+                product.deliveryCharge ??
+                29
+            );
+
+
+        const total =
+            productPrice +
+            platformFee +
+            deliveryCharge;
+
+
+        const trackingId =
+            "ZIV"+
+            Date.now().toString().slice(-8)+
+            Math.floor(
+                Math.random()*100
+            );
+
+
+        const orderRef =
+            push(
+                ref(db,"orders")
+            );
+
+
+        const orderId =
+            orderRef.key;
+
+
+        const delivery =
+            new Date();
+
+        delivery.setDate(
+            delivery.getDate()+6
+        );
+
+
+        const orderData = {
+
+            uid:currentUser.phone,
+
+            userName:currentUser.name,
+
+            productId:activeProductId,
+
+            productName:
+                product.name || "Product",
+
+            productImage:
+                getProductImage(product),
+
+            price:productPrice,
+
+            mrp:Number(product.mrp || productPrice),
+
+            size:
+                productCategory(product) === "Other"
+                ? "N/A"
+                : selectedSize,
+
+            address:address,
+
+            status:"Order Confirmed",
+
+            trackingId:trackingId,
+
+            totalAmount:total,
+
+            platformFee:platformFee,
+
+            deliveryCharge:deliveryCharge,
+
+            date:new Date().toISOString(),
+
+            createdAt:Date.now(),
+
+            deliveryDate:
+                delivery.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day:"numeric",
+                        month:"short",
+                        year:"numeric"
+                    }
+                ),
+
+            statusHistory:{
+
+                confirmed:{
+                    status:"Order Confirmed",
+                    date:new Date().toISOString()
+                }
+
+            }
+
+        };
+
+
+        /*
+            Save order.
+        */
+
+        await set(
+            orderRef,
+            orderData
+        );
+
+
+        /*
+            IMPORTANT:
+
+            Order Confirmed notification.
+
+            Click notification -> directly opens
+            this order's tracking page.
+        */
+
+        await createNotification({
+
+            type:"order_confirmed",
+
+            title:"Order Confirmed",
+
+            message:
+                `Your order "${orderData.productName}" has been confirmed.`,
+
+            orderId:orderId,
+
+            trackingId:trackingId,
+
+            createdAt:Date.now(),
+
+            read:false
+
+        });
+
+
+        closeBill();
+
+
+        document
+            .getElementById("success-screen")
+            .classList.remove("hidden");
+
+
+        setTimeout(() => {
+
+            document
+                .getElementById("success-screen")
+                .classList.add("hidden");
+
+
+            closeProduct();
+
+            activeOrderId =
+                orderId;
+
+
+            showPage("my-orders");
+
+            toast(
+                "Order placed successfully"
+            );
+
+        },1800);
+
+
+    }
+    catch(error){
+
+        console.error(
+            "Order error:",
+            error
+        );
+
+
+        toast(
+            "Order place nahi ho paaya. Please try again."
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                NOTIFICATION CREATION
+========================================================= */
+
+async function createNotification(data){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    try{
+
+        const notificationRef =
+            push(
+                ref(
+                    db,
+                    "notifications/"+currentUser.phone
+                )
+            );
+
+
+        await set(
+            notificationRef,
+            data
+        );
+
+    }
+    catch(error){
+
+        /*
+            Notification failure must NOT block order.
+        */
+
+        console.warn(
+            "Notification creation failed:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+             ORDER STATUS NOTIFICATIONS
+========================================================= */
+
+function detectOrderNotifications(){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    const myOrders =
+        Object.entries(
+            ordersCache
+        ).filter(
+            ([id,o]) =>
+                o &&
+                String(o.uid) ===
+                String(currentUser.phone)
+        );
+
+
+    myOrders.forEach(
+        ([orderId,order]) => {
+
+            const status =
+                order.status ||
+                "Order Confirmed";
+
+
+            const old =
+                lastOrderStatuses[orderId];
+
+
+            /*
+                First load:
+                don't spam notifications.
+            */
+
+            if(old === undefined){
+
+                lastOrderStatuses[orderId] =
+                    status;
+
+                return;
+
+            }
+
+
+            if(old === status){
+
+                return;
+
+            }
+
+
+            lastOrderStatuses[orderId] =
+                status;
+
+
+            const notificationMap = {
+
+                "Order Confirmed":
+                [
+                    "Order Confirmed",
+                    "Your order has been confirmed."
+                ],
+
+                "Shipped":
+                [
+                    "Order Shipped",
+                    "Your order has been shipped."
+                ],
+
+                "Out for Delivery":
+                [
+                    "Out for Delivery",
+                    "Your order is arriving today."
+                ],
+
+                "Delivered":
+                [
+                    "Order Delivered",
+                    "Your order has been delivered successfully."
+                ],
+
+                "Cancelled":
+                [
+                    "Order Cancelled",
+                    "Your order has been cancelled."
+                ],
+
+                "Return Requested":
+                [
+                    "Return Requested",
+                    "Your return request has been received."
+                ],
+
+                "Return Complete":
+                [
+                    "Return Complete",
+                    "Your return has been completed."
+                ]
+
+            };
+
+
+            const info =
+                notificationMap[status];
+
+
+            if(!info){
+
+                return;
+
+            }
+
+
+            createNotification({
+
+                type:"order_status",
+
+                title:info[0],
+
+                message:info[1],
+
+                orderId:orderId,
+
+                trackingId:
+                    order.trackingId || "",
+
+                status:status,
+
+                createdAt:Date.now(),
+
+                read:false
+
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+               NOTIFICATION RENDERING
+========================================================= */
+
+function mergedNotifications(){
+
+    const arr =
+        Object.entries(
+            notificationCache || {}
+        ).map(
+            ([id,n]) => ({
+                id,
+                ...n
+            })
+        );
+
+
+    return arr.sort(
+        (a,b) =>
+            Number(b.createdAt || 0) -
+            Number(a.createdAt || 0)
+    );
+
+}
+
+
+function renderNotifications(){
+
+    const items =
+        mergedNotifications();
+
+
+    const html =
+        items.length
+        ? items.map(n => `
+
+            <div
+                class="notification-item ${n.read ? "":"unread"}"
+                onclick="openNotification('${esc(n.id)}')"
+            >
+
+                <div class="notification-logo">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+
+                <div style="flex:1">
+
+                    <div class="notification-title">
+                        ${esc(n.title || "Zivra Notification")}
+                    </div>
+
+                    <div class="notification-message">
+                        ${esc(n.message || "")}
+                    </div>
+
+                    <div class="notification-time">
+                        ${n.createdAt ? dateTime(n.createdAt):""}
+                    </div>
+
+                </div>
+
+                ${
+                    !n.read
+                    ? `
+                        <div
+                            style="width:7px;height:7px;background:#2874f0;border-radius:50%;margin-top:5px"
+                        ></div>
+                      `
+                    :""
+                }
+
+            </div>
+
+          `).join("")
+        : `
+            <div class="empty">
+                <i class="fa-regular fa-bell-slash"></i>
+                <br>
+                No notifications yet.
+            </div>
+          `;
+
+
+    const list1 =
+        document.getElementById(
+            "notification-list"
+        );
+
+    const list2 =
+        document.getElementById(
+            "full-notification-list"
+        );
+
+
+    if(list1){
+
+        list1.innerHTML =
+            html;
+
+    }
+
+
+    if(list2){
+
+        list2.innerHTML =
+            html;
+
+    }
+
+
+    updateNotificationBadge();
+
+}
+
+
+function dateTime(timestamp){
+
+    return new Date(
+        timestamp
+    ).toLocaleString(
+        "en-IN",
+        {
+            day:"numeric",
+            month:"short",
+            hour:"2-digit",
+            minute:"2-digit"
+        }
+    );
+
+}
+
+
+function updateNotificationBadge(){
+
+    const unread =
+        mergedNotifications()
+        .filter(
+            n => !n.read
+        ).length;
+
+
+    const badge =
+        document.getElementById(
+            "notification-badge"
+        );
+
+
+    if(unread){
+
+        badge.classList.remove(
+            "hidden"
+        );
+
+        badge.innerText =
+            unread > 99
+            ? "99+"
+            : unread;
+
+    }
+    else{
+
+        badge.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+window.toggleNotifications =
+function(){
+
+    const panel =
+        document.getElementById(
+            "notification-panel"
+        );
+
+
+    panel.classList.toggle(
+        "hidden"
+    );
+
+
+    if(!panel.classList.contains("hidden")){
+
+        renderNotifications();
+
+    }
+
+};
+
+
+window.openNotification =
+async function(id){
+
+    const n =
+        notificationCache[id];
+
+
+    if(!n){
+
+        return;
+
+    }
+
+
+    /*
+        Mark read.
+    */
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "notifications/"+
+                currentUser.phone+
+                "/"+
+                id
+            ),
+            {
+                read:true
+            }
+        );
+
+    }
+    catch(error){
+
+        console.warn(error);
+
+    }
+
+
+    document
+        .getElementById(
+            "notification-panel"
+        )
+        .classList.add("hidden");
+
+
+    /*
+        Direct notification -> Order Tracking
+    */
+
+    if(n.orderId){
+
+        const order =
+            ordersCache[n.orderId];
+
+
+        if(order){
+
+            activeOrderId =
+                n.orderId;
+
+            showPage("tracking");
+
+            renderTracking(order);
+
+            return;
+
+        }
+
+    }
+
+
+    showPage("notifications");
+
+};
+
+
+window.markAllNotificationsRead =
+async function(){
+
+    const items =
+        mergedNotifications();
+
+
+    const changes = {};
+
+
+    items.forEach(n => {
+
+        if(!n.read){
+
+            changes[
+                n.id+"/read"
+            ] = true;
+
+        }
+
+    });
+
+
+    if(!Object.keys(changes).length){
+
+        return;
+
+    }
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "notifications/"+currentUser.phone
+            ),
+            changes
+        );
+
+    }
+    catch(error){
+
+        console.warn(error);
+
+    }
+
+};
+
+
+/* =========================================================
+                       RENDER ORDERS
+========================================================= */
+
+function renderOrders(){
+
+    const container =
+        document.getElementById(
+            "orders-container"
+        );
+
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    const orders =
+        Object.entries(
+            ordersCache || {}
+        )
+        .filter(
+            ([id,o]) =>
+                o &&
+                String(o.uid) ===
+                String(currentUser.phone)
+        )
+        .sort(
+            (a,b) =>
+                Number(b[1].createdAt || 0) -
+                Number(a[1].createdAt || 0)
+        );
+
+
+    if(!orders.length){
+
+        container.innerHTML = `
+            <div class="empty">
+                <i class="fa-solid fa-box-open"></i>
+                <br>
+                No orders yet.
+                <br><br>
+                Start shopping from Home.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        orders.map(
+            ([id,o]) => {
+
+                const canCancel =
+                    ![
+                        "Out for Delivery",
+                        "Delivered",
+                        "Cancelled",
+                        "Return Requested",
+                        "Return Complete"
+                    ].includes(
+                        o.status
+                    );
+
+
+                const statusClass =
+                    o.status === "Cancelled"
+                    ? "status-cancelled"
+                    : "";
+
+
+                return `
+
+                    <div class="order-card">
+
+                        <div
+                            class="order-main"
+                            onclick="trackOrder('${esc(id)}')"
+                        >
+
+                            <img
+                                class="order-img"
+                                src="${esc(o.productImage || "")}"
+                            >
+
+                            <div class="order-info">
+
+                                <div class="order-name">
+                                    ${esc(o.productName)}
+                                </div>
+
+                                <div class="order-meta">
+                                    Size:
+                                    ${esc(o.size || "N/A")}
+                                </div>
+
+                                <div class="order-meta">
+                                    Total:
+                                    ${money(o.totalAmount || o.price)}
+                                </div>
+
+                                <div class="order-meta">
+                                    Delivery:
+                                    ${esc(o.deliveryDate || "-")}
+                                </div>
+
+                                <span
+                                    class="status-pill ${statusClass}"
+                                >
+                                    ${esc(o.status || "Order Confirmed")}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="order-buttons">
+
+                            <button
+                                onclick="trackOrder('${esc(id)}')"
+                                style="color:#2874f0"
+                            >
+                                <i class="fa-solid fa-location-dot"></i>
+                                TRACK
+                            </button>
+
+                            ${
+                                canCancel
+                                ? `
+                                    <button
+                                        onclick="cancelOrder('${esc(id)}')"
+                                        style="color:#d32f2f"
+                                    >
+                                        CANCEL
+                                    </button>
+                                  `
+                                :""
+                            }
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+window.trackOrder =
+function(id){
+
+    const order =
+        ordersCache[id];
+
+
+    if(!order){
+
+        toast("Order not found");
+
+        return;
+
+    }
+
+
+    if(
+        String(order.uid) !==
+        String(currentUser.phone)
+    ){
+
+        toast("Access denied");
+
+        return;
+
+    }
+
+
+    activeOrderId =
+        id;
+
+
+    showPage("tracking");
+
+    renderTracking(order);
+
+};
+
+
+/* =========================================================
+                    TRACKING ENGINE
+========================================================= */
+
+function statusIndex(status){
+
+    const map = {
+
+        "Order Confirmed":0,
+
+        "Shipped":1,
+
+        "Out for Delivery":2,
+
+        "Delivered":3,
+
+        "Return Requested":4,
+
+        "Pickup":5,
+
+        "Return Complete":6,
+
+        "Cancelled":-1
+
+    };
+
+
+    return map[status] ?? 0;
+
+}
+
+
+function renderTracking(order){
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    document.getElementById(
+        "track-img"
+    ).src =
+        order.productImage || "";
+
+
+    document.getElementById(
+        "track-name"
+    ).innerText =
+        `${order.productName || "Product"} ${order.size && order.size !== "N/A" ? "("+order.size+")":""}`;
+
+
+    document.getElementById(
+        "track-price"
+    ).innerText =
+        money(order.totalAmount || order.price);
+
+
+    document.getElementById(
+        "track-id"
+    ).innerText =
+        order.trackingId || "N/A";
+
+
+    document.getElementById(
+        "track-status"
+    ).innerText =
+        order.status || "Order Confirmed";
+
+
+    const steps =
+        document.querySelectorAll(
+            ".track-step"
+        );
+
+
+    steps.forEach(
+        step =>
+            step.classList.remove(
+                "active"
+            )
+    );
+
+
+    const status =
+        order.status || "Order Confirmed";
+
+
+    const index =
+        statusIndex(status);
+
+
+    const baseSteps =
+        [
+            "confirmed",
+            "shipped",
+            "out",
+            "delivered"
+        ];
+
+
+    const statusToStep = {
+
+        0:"confirmed",
+
+        1:"shipped",
+
+        2:"out",
+
+        3:"delivered"
+
+    };
+
+
+    if(index >= 0){
+
+        for(
+            let i=0;
+            i<=Math.min(index,3);
+            i++
+        ){
+
+            const step =
+                document.querySelector(
+                    `.track-step[data-step="${baseSteps[i]}"]`
+                );
+
+
+            if(step){
+
+                step.classList.add(
+                    "active"
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /*
+        Return steps
+    */
+
+    const returnBox =
+        document.getElementById(
+            "return-tracking"
+        );
+
+
+    if(
+        status === "Return Requested" ||
+        status === "Pickup" ||
+        status === "Return Complete"
+    ){
+
+        returnBox.classList.remove(
+            "hidden"
+        );
+
+        const req =
+            document.querySelector(
+                '.track-step[data-step="return-requested"]'
+            );
+
+        const pickup =
+            document.querySelector(
+                '.track-step[data-step="pickup"]'
+            );
+
+        const complete =
+            document.querySelector(
+                '.track-step[data-step="return-complete"]'
+            );
+
+
+        req?.classList.add(
+            "active"
+        );
+
+
+        if(
+            status === "Pickup" ||
+            status === "Return Complete"
+        ){
+
+            pickup?.classList.add(
+                "active"
+            );
+
+        }
+
+
+        if(
+            status === "Return Complete"
+        ){
+
+            complete?.classList.add(
+                "active"
+            );
+
+        }
+
+    }
+    else{
+
+        returnBox.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    /*
+        Progress line.
+
+        This is vertical only.
+    */
+
+    const progress =
+        document.getElementById(
+            "tracking-progress"
+        );
+
+
+    const progressMap = {
+
+        0:"0%",
+
+        1:"33%",
+
+        2:"66%",
+
+        3:"100%",
+
+        4:"100%",
+
+        5:"100%",
+
+        6:"100%",
+
+        "-1":"0%"
+
+    };
+
+
+    progress.style.height =
+        progressMap[index] ||
+        "0%";
+
+
+    /*
+        Arriving Today
+    */
+
+    document
+        .getElementById(
+            "arriving-banner"
+        )
+        .classList.toggle(
+            "hidden",
+            status !== "Out for Delivery"
+        );
+
+
+    /*
+        Complete message
+    */
+
+    document
+        .getElementById(
+            "track-complete"
+        )
+        .classList.toggle(
+            "hidden",
+            ![
+                "Delivered",
+                "Return Complete"
+            ].includes(status)
+        );
+
+
+    /*
+        Return button only delivered.
+    */
+
+    const returnAction =
+        document.getElementById(
+            "return-action"
+        );
+
+
+    if(status === "Delivered"){
+
+        returnAction.classList.remove(
+            "hidden"
+        );
+
+    }
+    else{
+
+        returnAction.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    /*
+        Rating only delivered.
+    */
+
+    const rating =
+        document.getElementById(
+            "rating-section"
+        );
+
+
+    if(
+        status === "Delivered" &&
+        !order.rating
+    ){
+
+        rating.classList.remove(
+            "hidden"
+        );
+
+    }
+    else{
+
+        rating.classList.add(
+            "hidden"
+        );
+
+    }
+
+
+    /*
+        Dates from status history.
+    */
+
+    const history =
+        order.statusHistory || {};
+
+
+    setTrackDate(
+        "date-confirmed",
+        history.confirmed?.date ||
+        order.date ||
+        order.createdAt
+    );
+
+
+    setTrackDate(
+        "date-shipped",
+        history.shipped?.date
+    );
+
+
+    setTrackDate(
+        "date-out",
+        history.out?.date
+    );
+
+
+    setTrackDate(
+        "date-delivered",
+        history.delivered?.date
+    );
+
+
+    setTrackDate(
+        "date-return-requested",
+        history.returnRequested?.date ||
+        order.returnRequestDate
+    );
+
+
+    setTrackDate(
+        "date-pickup",
+        history.pickup?.date ||
+        order.pickupDate
+    );
+
+
+    setTrackDate(
+        "date-return-complete",
+        history.returnComplete?.date
+    );
+
+}
+
+
+function setTrackDate(id,date){
+
+    const el =
+        document.getElementById(id);
+
+
+    if(!el){
+
+        return;
+
+    }
+
+
+    if(!date){
+
+        el.innerText = "";
+
+        return;
+
+    }
+
+
+    /*
+        If date is already formatted text,
+        don't force Date parsing.
+    */
+
+    const parsed =
+        new Date(date);
+
+
+    if(!isNaN(parsed.getTime())){
+
+        el.innerText =
+            parsed.toLocaleString(
+                "en-IN",
+                {
+                    day:"numeric",
+                    month:"short",
+                    year:"numeric",
+                    hour:"2-digit",
+                    minute:"2-digit"
+                }
+            );
+
+    }
+    else{
+
+        el.innerText =
+            String(date);
+
+    }
+
+}
+
+
+/* =========================================================
+                      COPY TRACKING ID
+========================================================= */
+
+window.copyTrackingId =
+async function(){
+
+    const id =
+        document.getElementById(
+            "track-id"
+        ).innerText;
+
+
+    try{
+
+        await navigator.clipboard.writeText(
+            id
+        );
+
+        toast("Tracking ID copied");
+
+    }
+    catch(error){
+
+        toast(id);
+
+    }
+
+};
+
+
+/* =========================================================
+                       CANCEL ORDER
+========================================================= */
+
+window.cancelOrder =
+function(id){
+
+    activeOrderId =
+        id;
+
+
+    document
+        .getElementById(
+            "cancel-modal"
+        )
+        .classList.remove("hidden");
+
+};
+
+
+window.closeCancelModal =
+function(){
+
+    document
+        .getElementById(
+            "cancel-modal"
+        )
+        .classList.add("hidden");
+
+};
+
+
+window.confirmCancel =
+async function(){
+
+    if(!activeOrderId){
+
+        return;
+
+    }
+
+
+    const order =
+        ordersCache[activeOrderId];
+
+
+    if(!order){
+
+        closeCancelModal();
+
+        return;
+
+    }
+
+
+    if(
+        [
+            "Delivered",
+            "Cancelled",
+            "Out for Delivery",
+            "Return Requested",
+            "Return Complete"
+        ].includes(
+            order.status
+        )
+    ){
+
+        closeCancelModal();
+
+        toast(
+            "This order cannot be cancelled now."
+        );
+
+        return;
+
+    }
+
+
+    const reason =
+        document.getElementById(
+            "cancel-reason"
+        ).value;
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "orders/"+activeOrderId
+            ),
+            {
+
+                status:"Cancelled",
+
+                cancelReason:reason,
+
+                cancelledAt:
+                    new Date().toISOString(),
+
+                statusHistory:{
+
+                    ...(order.statusHistory || {}),
+
+                    cancelled:{
+
+                        status:"Cancelled",
+
+                        date:
+                            new Date().toISOString()
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /*
+            Restore stock.
+        */
+
+        if(order.productId){
+
+            await runTransaction(
+                ref(
+                    db,
+                    "products/"+
+                    order.productId+
+                    "/stock"
+                ),
+                current =>
+                    Number(current || 0)+1
+            );
+
+        }
+
+
+        await createNotification({
+
+            type:"order_status",
+
+            title:"Order Cancelled",
+
+            message:
+                "Your order has been cancelled successfully.",
+
+            orderId:activeOrderId,
+
+            status:"Cancelled",
+
+            createdAt:Date.now(),
+
+            read:false
+
+        });
+
+
+        closeCancelModal();
+
+        toast(
+            "Order cancelled successfully"
+        );
+
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Unable to cancel order"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                        RETURN
+========================================================= */
+
+window.openReturnModal =
+function(){
+
+    if(!activeOrderId){
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "return-modal"
+        )
+        .classList.remove("hidden");
+
+};
+
+
+window.closeReturnModal =
+function(){
+
+    document
+        .getElementById(
+            "return-modal"
+        )
+        .classList.add("hidden");
+
+};
+
+
+window.confirmReturnRequest =
+async function(){
+
+    if(!activeOrderId){
+
+        return;
+
+    }
+
+
+    const order =
+        ordersCache[activeOrderId];
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    if(order.status !== "Delivered"){
+
+        toast(
+            "Only delivered orders can be returned."
+        );
+
+        return;
+
+    }
+
+
+    const reason =
+        document.getElementById(
+            "return-reason"
+        ).value;
+
+
+    const comment =
+        document.getElementById(
+            "return-comment"
+        ).value.trim();
+
+
+    if(!comment){
+
+        toast(
+            "Please describe the return reason"
+        );
+
+        return;
+
+    }
+
+
+    const now =
+        new Date();
+
+
+    const pickup =
+        new Date();
+
+
+    pickup.setDate(
+        pickup.getDate()+2
+    );
+
+
+    const iso =
+        now.toISOString();
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "orders/"+activeOrderId
+            ),
+            {
+
+                status:"Return Requested",
+
+                returnReason:reason,
+
+                returnComment:comment,
+
+                returnRequestDate:iso,
+
+                pickupDate:
+                    dateText(pickup),
+
+                statusHistory:{
+
+                    ...(order.statusHistory || {}),
+
+                    returnRequested:{
+
+                        status:"Return Requested",
+
+                        date:iso
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        await createNotification({
+
+            type:"return",
+
+            title:"Return Requested",
+
+            message:
+                "Your return request has been received.",
+
+            orderId:activeOrderId,
+
+            createdAt:Date.now(),
+
+            read:false
+
+        });
+
+
+        closeReturnModal();
+
+
+        toast(
+            "Return request submitted"
+        );
+
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Return request failed"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                        RATING
+========================================================= */
+
+window.submitRating =
+async function(stars){
+
+    if(!activeOrderId){
+
+        return;
+
+    }
+
+
+    const order =
+        ordersCache[activeOrderId];
+
+
+    if(!order){
+
+        return;
+
+    }
+
+
+    if(order.status !== "Delivered"){
+
+        return;
+
+    }
+
+
+    try{
+
+        await update(
+            ref(
+                db,
+                "orders/"+activeOrderId
+            ),
+            {
+                rating:stars
+            }
+        );
+
+
+        await push(
+            ref(
+                db,
+                "reviews/"+order.productId
+            ),
+            {
+
+                userName:
+                    currentUser.name,
+
+                stars:stars,
+
+                date:
+                    new Date().toLocaleDateString(
+                        "en-IN"
+                    ),
+
+                orderId:
+                    activeOrderId
+
+            }
+        );
+
+
+        toast(
+            "Thank you for your rating!"
+        );
+
+
+        document
+            .getElementById(
+                "rating-section"
+            )
+            .classList.add("hidden");
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Unable to submit rating"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                        REVIEWS
+========================================================= */
+
+async function loadReviews(productId){
+
+    const container =
+        document.getElementById(
+            "reviews-container"
+        );
+
+
+    container.innerHTML =
+        `<div
+            style="font-size:11px;color:#999;padding:10px 0"
+         >
+            Loading reviews...
+         </div>`;
+
+
+    try{
+
+        const snapshot =
+            await get(
+                ref(
+                    db,
+                    "reviews/"+productId
+                )
+            );
+
+
+        const reviews =
+            snapshot.val() || {};
+
+
+        const list =
+            Object.values(
+                reviews
+            );
+
+
+        if(!list.length){
+
+            container.innerHTML =
+                `<div
+                    style="font-size:11px;color:#999;padding:10px 0"
+                 >
+                    No reviews yet.
+                 </div>`;
+
+            return;
+
+        }
+
+
+        container.innerHTML =
+            list
+            .slice(-10)
+            .reverse()
+            .map(r => {
+
+                const stars =
+                    Math.max(
+                        1,
+                        Math.min(
+                            5,
+                            Number(r.stars || 0)
+                        )
+                    );
+
+
+                return `
+
+                    <div
+                        style="background:#f8f8f8;padding:11px;border-radius:6px;margin-bottom:7px"
+                    >
+
+                        <div
+                            style="font-size:12px;font-weight:700"
+                        >
+                            ${esc(r.userName || "Customer")}
+                        </div>
+
+                        <div
+                            style="color:#f5a623;font-size:11px;margin-top:4px"
+                        >
+                            ${"★".repeat(stars)}
+                            ${"☆".repeat(5-stars)}
+                        </div>
+
+                        ${
+                            r.comment
+                            ? `
+                                <div
+                                    style="font-size:11px;color:#666;margin-top:5px"
+                                >
+                                    ${esc(r.comment)}
+                                </div>
+                              `
+                            :""
+                        }
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+    }
+    catch(error){
+
+        console.warn(error);
+
+        container.innerHTML =
+            `<div
+                style="font-size:11px;color:#999"
+             >
+                Reviews unavailable.
+             </div>`;
+
+    }
+
+}
+
+
+/* =========================================================
+                         WISHLIST
+========================================================= */
+
+window.firebaseWishlist = {};
+
+
+function isWishlisted(id){
+
+    return !!(
+        window.firebaseWishlist &&
+        window.firebaseWishlist[id]
+    );
+
+}
+
+
+window.toggleWishlist =
+async function(id){
+
+    if(!currentUser){
+
+        return;
+
+    }
+
+
+    const path =
+        "users/"+currentUser.phone+
+        "/wishlist/"+id;
+
+
+    try{
+
+        if(
+            window.firebaseWishlist &&
+            window.firebaseWishlist[id]
+        ){
+
+            await remove(
+                ref(db,path)
+            );
+
+            toast("Removed from wishlist");
+
+        }
+        else{
+
+            await set(
+                ref(db,path),
+                true
+            );
+
+            toast("Added to wishlist");
+
+        }
+
+
+        /*
+            Product list updates after realtime listener.
+        */
+
+        applyCurrentFilter();
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Wishlist update failed"
+        );
+
+    }
+
+};
+
+
+function renderWishlist(){
+
+    const grid =
+        document.getElementById(
+            "wishlist-grid"
+        );
+
+
+    if(!grid){
+
+        return;
+
+    }
+
+
+    const ids =
+        Object.keys(
+            window.firebaseWishlist || {}
+        );
+
+
+    if(!ids.length){
+
+        grid.innerHTML = `
+            <div
+                class="empty"
+                style="grid-column:1/-1"
+            >
+                <i class="fa-regular fa-heart"></i>
+                <br>
+                Your wishlist is empty.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    const products = {};
+
+
+    ids.forEach(id => {
+
+        if(allProducts[id]){
+
+            products[id] =
+                allProducts[id];
+
+        }
+
+    });
+
+
+    if(!Object.keys(products).length){
+
+        grid.innerHTML = `
+            <div
+                class="empty"
+                style="grid-column:1/-1"
+            >
+                Wishlist products unavailable.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    /*
+        Reuse product renderer.
+    */
+
+    const oldGrid =
+        document.getElementById(
+            "product-grid"
+        );
+
+
+    /*
+        Manually render to wishlist.
+    */
+
+    grid.innerHTML =
+        Object.entries(products)
+        .map(
+            ([id,p]) => {
+
+                const img =
+                    getProductImage(p);
+
+
+                return `
+
+                    <div
+                        class="product-card"
+                        onclick="openProduct('${esc(id)}')"
+                    >
+
+                        <div class="product-image-wrap">
+
+                            <img
+                                class="product-image"
+                                src="${esc(img)}"
+                            >
+
+                            <button
+                                class="wishlist-btn active"
+                                onclick="event.stopPropagation();toggleWishlist('${esc(id)}')"
+                            >
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+
+                        </div>
+
+                        <div class="product-name">
+                            ${esc(p.name)}
+                        </div>
+
+                        <div class="price-row">
+
+                            <span class="price">
+                                ${money(p.price)}
+                            </span>
+
+                            ${
+                                p.mrp
+                                ? `<span class="mrp">${money(p.mrp)}</span>`
+                                :""
+                            }
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+/* =========================================================
+                        CART
+========================================================= */
+
+window.addToCart =
+async function(){
+
+    if(!activeProductId){
+
+        return;
+
+    }
+
+
+    const p =
+        allProducts[activeProductId];
+
+
+    if(
+        productCategory(p) !== "Other" &&
+        !selectedSize
+    ){
+
+        toast("Please select a size");
+
+        return;
+
+    }
+
+
+    try{
+
+        const cartRef =
+            ref(
+                db,
+                "users/"+
+                currentUser.phone+
+                "/cart/"+
+                activeProductId
+            );
+
+
+        await set(
+            cartRef,
+            {
+
+                productId:
+                    activeProductId,
+
+                name:
+                    p.name,
+
+                image:
+                    getProductImage(p),
+
+                price:
+                    Number(p.price || 0),
+
+                size:
+                    selectedSize || "N/A",
+
+                quantity:1,
+
+                addedAt:
+                    Date.now()
+
+            }
+        );
+
+
+        toast(
+            "Product added to cart"
+        );
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        toast(
+            "Unable to add to cart"
+        );
+
+    }
+
+};
+
+
+/* =========================================================
+                       LOGOUT
+========================================================= */
+
+window.logout =
+function(){
+
+    if(
+        !confirm(
+            "Do you want to logout?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "zivra_user"
+    );
+
+
+    currentUser =
+        null;
+
+
+    location.reload();
+
+};
+
+
+/* =========================================================
+                     INITIAL START
+========================================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        if(currentUser){
+
+            document
+                .getElementById(
+                    "auth-screen"
+                )
+                .classList.add("hidden");
+
+
+            updateProfileUI();
+
+            initRealtimeApp();
+
+            showPage("home");
+
+        }
+        else{
+
+            document
+                .getElementById(
+                    "auth-screen"
+                )
+                .classList.remove("hidden");
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+              CLOSE NOTIFICATION OUTSIDE
+========================================================= */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const panel =
+            document.getElementById(
+                "notification-panel"
+            );
+
+
+        if(
+            panel.classList.contains("hidden")
+        ){
+
+            return;
+
+        }
+
+
+        const inside =
+            panel.contains(event.target);
+
+
+        const bell =
+            event.target.closest(
+                ".header-icon"
+            );
+
+
+        if(!inside && !bell){
+
+            panel.classList.add(
+                "hidden"
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
